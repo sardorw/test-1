@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World history 1</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f0f4f8;
+        --card: #ffffff;
+        --border: #dde3ed;
+        --accent: #2563eb;
+        --accent-light: #eff6ff;
+        --accent2: #3a7bd5;
+        --green: #16a34a;
+        --green-light: #dcfce7;
+        --red: #dc2626;
+        --red-light: #fee2e2;
+        --text: #111827;
+        --text2: #374151;
+        --text3: #9ca3af;
+        --shadow: 0 4px 24px rgba(37, 99, 235, 0.08);
+        --radius: 18px;
+        --radius-sm: 10px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        background-image:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(37, 99, 235, 0.07) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(22, 163, 74, 0.05) 0%,
+            transparent 50%
+          );
+        color: var(--text);
+        font-family: "Nunito", sans-serif;
+        min-height: 100vh;
+        padding: 32px 16px 64px;
+      }
+      .container {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      /* Progress */
+      .progress-wrap {
+        margin-bottom: 28px;
+      }
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .progress-counter {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text2);
+      }
+      .progress-counter span {
+        color: var(--accent);
+      }
+      .score-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        background: var(--green-light);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 100px;
+      }
+      .score-badge svg {
+        flex-shrink: 0;
+        display: block;
+      }
+      .progress-track {
+        height: 8px;
+        background: var(--border);
+        border-radius: 100px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), #60a5fa);
+        border-radius: 100px;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 0%;
+      }
+
+      /* Card */
+      .question-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 36px 36px 32px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        animation: popIn 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.97) translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .q-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-light);
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        align-self: center;
+        padding: 8px 18px;
+        border-radius: 100px;
+        margin-bottom: 18px;
+      }
+      .q-tag svg {
+        width: 18px;
+        height: 18px;
+      }
+      .question-text {
+        font-family: "Lora", serif;
+        font-size: clamp(15px, 2.5vw, 18px);
+        font-weight: 600;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 28px;
+      }
+
+      /* Options */
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #fff;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 14px 18px;
+        cursor: pointer;
+        text-align: left;
+        color: var(--text);
+        font-family: "Nunito", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        transition: all 0.18s ease;
+        width: 100%;
+      }
+      .option:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-light);
+        transform: translateX(3px);
+        box-shadow: 0 2px 12px rgba(37, 99, 235, 0.12);
+      }
+      .option:disabled {
+        cursor: default;
+      }
+      .option-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--text3);
+        flex-shrink: 0;
+        transition: all 0.18s ease;
+      }
+      .option:hover:not(:disabled) .option-circle {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .option.correct {
+        border-color: var(--green);
+        background: var(--green-light);
+        transform: translateX(3px);
+      }
+      .option.correct .option-circle {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+      }
+      .option.wrong {
+        border-color: var(--red);
+        background: var(--red-light);
+        color: var(--red);
+      }
+      .option.wrong .option-circle {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+      }
+      .option.reveal-correct {
+        border-color: var(--green);
+        background: var(--green-light);
+      }
+      .option.reveal-correct .option-circle {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+      }
+
+      /* Feedback */
+      .feedback {
+        display: none;
+        margin-top: 18px;
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .feedback.show {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: fadeIn 0.2s ease;
+      }
+      .feedback.wrong-fb.show {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .feedback.correct-fb {
+        background: var(--green-light);
+        color: var(--green);
+        border: 1.5px solid #b2e8d0;
+      }
+      .feedback.wrong-fb {
+        background: var(--red-light);
+        color: var(--red);
+        border: 1.5px solid #f0c0c0;
+      }
+      .feedback-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      .btn-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      .btn-next, .btn-restart {
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .stat-icon {
+        width: 22px;
+        height: 22px;
+        margin-bottom: 6px;
+      }
+      .feedback-answer {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text2);
+        margin-top: 4px;
+      }
+
+      /* Buttons */
+      .btn-next {
+        display: none;
+        width: 100%;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: "Nunito", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+        margin-top: 14px;
+      }
+      .btn-next:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+      }
+      .btn-next.show {
+        display: flex;
+      }
+
+      /* Score screen */
+      .score-screen {
+        display: none;
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 48px 36px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        text-align: center;
+        animation: popIn 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      .score-screen.show {
+        display: block;
+      }
+      .score-emoji {
+        font-size: 56px;
+        margin-bottom: 16px;
+        display: block;
+      }
+      .score-headline {
+        font-family: "Lora", serif;
+        font-size: clamp(22px, 4vw, 30px);
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .score-sub {
+        font-size: 14px;
+        color: var(--text2);
+        margin-bottom: 32px;
+      }
+      .score-ring-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 32px;
+      }
+      .score-ring {
+        width: 140px;
+        height: 140px;
+        position: relative;
+      }
+      .score-ring svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .score-ring .track {
+        fill: none;
+        stroke: var(--border);
+        stroke-width: 10;
+      }
+      .score-ring .fill {
+        fill: none;
+        stroke-width: 10;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .score-ring-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .score-pct {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--text);
+        line-height: 1;
+      }
+      .score-pct-label {
+        font-size: 11px;
+        color: var(--text3);
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .stat-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--bg);
+        border-radius: var(--radius-sm);
+        padding: 16px 12px;
+        border: 1.5px solid var(--border);
+      }
+      .stat-num {
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .grade-pill {
+        display: inline-block;
+        padding: 8px 24px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 32px;
+      }
+      .btn-restart {
+        display: flex;
+        width: 100%;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-family: "Nunito", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+      }
+      .btn-restart:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 480px) {
+        .question-card {
+          padding: 24px 20px;
+        }
+        body {
+          padding: 20px 12px 48px;
+        }
+        .stat-num {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <div class="progress-counter">
+            Savol <span id="curNum">1</span> / <span id="totalNum">0</span>
+          </div>
+          <div class="score-badge" id="scoreBadge">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:13px;height:13px">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <span id="scoreCount">0</span> to'g'ri
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="quizArea">
+        <div class="question-card" id="questionCard">
+          <div class="q-tag">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+            </svg>
+            <span id="qNum">Savol 01</span>
+          </div>
+          <div class="question-text" id="qText"></div>
+          <div class="options" id="options"></div>
+          <div class="feedback" id="feedback"></div>
+          <button class="btn-next" id="btnNext" onclick="nextQuestion()">
+            <span id="btnNextText">Keyingi savol</span>
+            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="score-screen" id="scoreScreen">
+        <span class="score-emoji" id="scoreEmoji">🎉</span>
+        <div class="score-headline" id="scoreHeadline">Test yakunlandi!</div>
+        <div class="score-sub" id="scoreSub"></div>
+        <div class="score-ring-wrap">
+          <div class="score-ring">
+            <svg viewBox="0 0 100 100">
+              <circle class="track" cx="50" cy="50" r="40" />
+              <circle
+                class="fill"
+                id="ringFill"
+                cx="50"
+                cy="50"
+                r="40"
+                stroke-dasharray="251.2"
+                stroke-dashoffset="251.2"
+              />
+            </svg>
+            <div class="score-ring-text">
+              <div class="score-pct" id="scorePct">0%</div>
+              <div class="score-pct-label">natija</div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--green)">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <div class="stat-num" id="statCorrect" style="color: var(--green)">0</div>
+            <div class="stat-label">To'g'ri</div>
+          </div>
+          <div class="stat-box">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--red)">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            <div class="stat-num" id="statWrong" style="color: var(--red)">0</div>
+            <div class="stat-label">Noto'g'ri</div>
+          </div>
+          <div class="stat-box">
+            <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--accent2)">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            <div class="stat-num" id="statTotal" style="color: var(--accent2)">0</div>
+            <div class="stat-label">Jami</div>
+          </div>
+        </div>
+        <div class="grade-pill" id="gradePill"></div>
+        <br />
+        <button class="btn-restart" onclick="restart()">
+          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          Qaytadan boshlash
+        </button>
+      </div>
+    </div>
+
+    <script>
+    const questions = [
+  {q:"Misrdagi mashur Tutanxamon maqabarasi topilgan yilni belgilang?",a:["1922-yil", "1920-yil", "1911-yil", "1930-yil"],c:0},
+  {q:"Fransuz olimi Jak Fransua Shampolon Misr yozuvini o'qigan yilni ko'rsating?",a:["1822", "1800", "1745", "1955"],c:0},
+  {q:"\"Misr Nilning tuhfasi\" so'zlari muallifi kim?",a:["Geradot", "Strabon", "Gekaten", "Poliyen"],c:0},
+  {q:"Mil.avv.1750-yillarda Misrda bo'lib o'tgan yirik qo'zg'alon xaqiba ma'lumot beuvchi asosiy manba bu",a:["\"Ipuser  so'zlari\"", "\"Rozet bitiklari\"", "\"Tutmos III annallari\"", "\"Sinuxet hikoyalari\""],c:0},
+  {q:"\"Cho'ponlar podshosi\", \"Cho'l hukmdorlari\" nomi bilan tanilgan qadimgi Sharq ko'chmanchi qabilasini belgilang?",a:["giksoslar", "kassitlar", "guteylar", "semitlar"],c:0},
+  {q:"O'rta Podsholik (Misr) qaysi xalqlar tominidan tugatilgan (eramizdan avvalgi 1700-yil)?",a:["giksoslar", "kassitlar", "guteylar", "semitlar"],c:0},
+  {q:"O'zini \"Qonun o'rnatuvchi\" deb atagan Misr fir'avni belgilang?",a:["Exnaton III", "Ramzes II", "Ramzes III", "Tutanxamon"],c:0},
+  {q:"Qadimgi Misrda yo`mg'ir xudosi kim edi?",a:["Isida", "Tot", "Xatxor", "Sebek"],c:0},
+  {q:"Qadimgi Misrda donolik xudosi kim edi?",a:["Tot", "Xatxor", "Isida", "Sebek"],c:0},
+  {q:"Qadimgi Misrdagi qaysi xudo \"narigi dunyoda shoh va sudya bo'ladi\" deb hisoblangan?",a:["Osiris", "Xatxor", "Isida", "Sebek"],c:0},
+  {q:"Aton xudosini bosh xudo darajasiga olib chiqqan Misr firavni kim?",a:["Amenxotep IV", "Tutmos III", "Tutanxamon", "Sebek"],c:0},
+  {q:"Qadimgi Shumer shahar davlatlarini boshqargan oliy kohin - \"En\" so'zining lug'aviy ma'nosini toping?",a:["Janob", "Shahar boshqaruvchisi", "yirik mulk", "kichik qishloq"],c:0},
+  {q:"Eramizdan avvalgi III ming yillik o'rtalarida qadimgi Shumer shahar davlatlarini boshqargan oliy kohin - \"Lugal\" sozining ma'nosini toping?",a:["Katta odam", "Shaharlik", "Nurlangan", "kamyob"],c:0},
+  {q:"Qadimgi Shumerning diniy markazi bo'lgan shaharni ko'rsating?",a:["Nippur", "Akkad", "Lagash", "Ur"],c:0},
+  {q:"Ikkidaryooralig'ining mashhur hukmdorlaridan bo'lgan Lugal-zaggisi (Eramizdan avvalgi III ming yillik) qaysi davlatni hukmdori edi?",a:["Umma", "Ur", "Lagash", "Silla"],c:0},
+  {q:"Eramizdan avvalgi III ming yillik o'rtalarida Ikkidaryooralig'ining mashhur hukmdorlaridan bo'lgan Gilgamesh qaysi davlatni hukmdori edi?",a:["Uruk", "Umma", "Lagash", "Kish"],c:0},
+  {q:"Eramizdan avvalgi XXVIII asrda Ikkidaryooralig'ining mashhur hukmdorlaridan bo'lgan Etana qaysi davlatni hukmdori edi?",a:["Kish", "Ur", "Umma", "Uruk"],c:0},
+  {q:"Yangi Bobil podsholigiga kim asos solgan?",a:["Nabopalasar", "Nabonid", "Xamurappi", "Etana"],c:0},
+  {q:"Ma'lumki eramizdan avvalgi 538-yilda Bobil Eron shohi Kir II qo'shinlari tomonidan bosib olingan. Bobilning so'nggi hukmdori kim edi?",a:["Nabonid", "Xamurappi", "Lugal Zaggisi", "Etana"],c:0},
+  {q:"Xamurappi qonunlariga ko'ra, o'jar qulga qanday jazo qo'llanilgan (231-modda)?",a:["Qulog'i kesilgan", "Tiriklayin ko'milgan", "Eshshakka teskari o'tqazilgan", "Asalari uyasiga tashalangan"],c:0},
+  {q:"Qadimgi Ikkidaryooralig'ida tabiat va yaratuvchilik mabudi kim edi?",a:["Ishtar", "Tamuzzi", "Anubi", "Tot"],c:0},
+  {q:"Qadimgi Shumerda dehqonchilik, san'at va donishmandlik xudosi kim edi?",a:["Ea", "Apsu", "Tot", "Sina"],c:0},
+  {q:"Xamurappi qonunlari yozilgan bazalt ustunda Bobil podshosi Xamurappi bilan qaysu mabudning tasviri mavjud?",a:["Shamash", "Marduq", "Ea", "Ishtar"],c:0},
+  {q:"Insoniyat tarixidagi ilk epos (dostonni)ni vatanini ko'rsating?",a:["Shumer", "Misr", "Xitoy", "Mayya"],c:0},
+  {q:"Xett podsholigining uzil-kesil tashkil topishi qaysi podsho davrida ro'y bergan?",a:["Labarna", "Nabopalasar", "Nabonid", "Shalkulisharri"],c:0},
+  {q:"Xett davlati chegaralarini \"Dengizdan-dengizgacha\" kengaytirgan hukmdorni belgilang?",a:["Labarna", "Nabopalasar", "Nabonid", "Shalkulisharri"],c:0},
+  {q:"Mamlakat poytaxtini Xattusiga ko`chirgan Xett pordshosini ko'rsating?",a:["Xatusili", "Nabopalasar", "Nabonid", "Shalkulisharri"],c:0},
+  {q:"Ko'klam ma'budasi Telepin qaysi xalqning xudosi hisoblanadi?",a:["xettlar", "misrliklar", "hindlar", "xanlar"],c:0},
+  {q:"Milloddan avvalgi 1280-yillar atrofida qaysi davlatlar o'rtasida o'zaro sulh (ilk xalqaro shartnomalardan biri) tuziladi?",a:["Misr va Xett", "Gretsiya va Makedoniya", "Xitoy va Hindiston", "Yahudiya va Nabatiylar"],c:0},
+  {q:"Ma'lumki, milloddan avvalgi 1280-yilllar atrofida Misr va Xett o'rtasida sulh shartonomasi imzolangan. Bu davrda Misr firavni kim edi?",a:["Ramzes II", "Nabopalasar", "Nabonid", "Shalkulisharri"],c:0},
+  {q:"Dur-Sharrukin shahriga asos solgan Ossuriya hukmdori kim edi?",a:["Sargon II", "Nabopalasar", "Nabonid", "Shalkulisharri"],c:0},
+  {q:"O'z podsholarini \"quyoshim\" deb sig`ingan xalqni belgilang?",a:["xettlar", "amariylar", "xurriylar", "lidiyaliklar"],c:0},
+  {q:"Nineviya shahrini o'z davlati poytaxtiga aylantirgan Ossuriya hukmdori qaysi?",a:["Sinaxxarib", "Sargon II", "Ramzes II", "Gudea"],c:0},
+  {q:"Eramizdan avvalgi 671-yilda Misr qaysi davlat tomonidan bosib olindi?",a:["Ossuriya", "Xett", "Saba", "Nubiya"],c:0},
+  {q:"Eramizdan avvalgi 671-yilda Misrni bosib olgan Ossuriya hukmdorini ko'rsating?",a:["Asarxaddon", "Sargon II", "Ramzes II", "Gudea"],c:0},
+  {q:"Quddusda  Yaxve sharafiga ilk yakkaxudolik  ibodatxonasini qurdirgan Isroil-Yahudiy podshosini belgilang?",a:["Sulaymon", "Sargon II", "Ramzes II", "Gudea"],c:0},
+  {q:"Eramizdan avvalgi 645-yilda Elam kimlar tomonidan bosib olingan?",a:["ossurlar", "xettlar", "inglizlar", "hindlar"],c:0},
+  {q:"Midiya poytaxti bo'lgan \"Ekbatana\" qanday ma'noni bildiradi?",a:["\"Majlislar o'rni\"", "\"O'liklar tepaligi\"", "\"Qirollik\"", "\"Teskari nur\""],c:0},
+  {q:"Midiyaliklar Kashtariti rahbarligida kimlarga qarshi qo'zg'olon ko'targan?",a:["ossurlar", "xettlar", "inglizlar", "hindlar"],c:0},
+  {q:"Zardushtiylik dini qaysi Midiya podshosi davrida rasmiy dinga  aylangan?",a:["Astiag", "Sargon II", "Ramzes II", "Gudea"],c:0},
+  {q:"Yunon tarixchisi Geradotning yozishicha, Midiya davlatining asoschisi",a:["Deyoka", "Xatusili II", "Ramzes II", "Ravoam"],c:0},
+  {q:"Ahamoniylar davlatining so'nggi hukmdorini ko'rsating?",a:["Doro III", "Xatusili II", "Ramzes II", "Ravoam"],c:0},
+  {q:"Ahamoniylar davlatining asoschisini ko'rsating?",a:["Kir II", "Xatusili II", "Ramzes II", "Ravoam"],c:0},
+  {q:"Yunon - Eron urushlari qaysi Ahmoniy hukmdor davrida boshlangan?",a:["Doro I", "Xatusili II", "Ramzes II", "Ravoam"],c:0},
+  {q:"Geradot ma'lumotlariga ko'ra, Ahmoniylar davlati nechta satraplikka bo'lingan?",a:["20 ta", "35 ta", "45 ta", "50 ta"],c:0},
+  {q:"Bexistun yozuvlarida Ahmoniylar davlatining nechta satraplikka bo'lingani qayd etiladi?",a:["23 ta", "35 ta", "45 ta", "50 ta"],c:0},
+  {q:"Persepoldan topilgan Doro I ning yozuvlariga ko'ra, Suzada olib borilgan katta qurilishlarga Xorazmdan nima olib borilgan?",a:["feruza", "oltin", "yoqut", "olmos"],c:0},
+  {q:"Moxonjo-Doro shahar xarobalari qancha maydonni egallagan?",a:["260 gektar", "40 gektar", "10 gektar", "5 gektar"],c:0},
+  {q:"Quyidagi qaysi shaharda kanalizatsiya tizimi bo'lgan?",a:["Mohonjo-Doro", "Afrosiyob", "Ko'zaliqir", "Baqtra"],c:0},
+  {q:"Hindistonnig qadimgi davlatlaridan biri Kashola davlatining poytaxtini ko'rsating?",a:["Shravasti", "Mohonjo-Doro", "Afrosiyob", "Ko'zaliqir"],c:0},
+  {q:"Qadimgi Hindistonda qabila boshlig'i \"Gopati\" deb atalgan. \"Gopati\" qanday ma'noni bildiradi?",a:["Sigirlar egasi", "Katta odam", "Nurli", "Quyoshli"],c:0},
+  {q:"Buddizm dini qaysi Maur'ya davlati hukmdori davrida davlat diniga aylangan?",a:["Ashoka", "Xatusili II", "Ramzes II", "Farazman"],c:0},
+  {q:"Buddizm dini paydo bo'lgan davrni ko'rsating?",a:["eramizdan avvalgi VI asr", "eramizdan avvalgi III asr", "eramizdan avvalgi II asr", "eramizdan avvalgi I asr"],c:0},
+  {q:"Buddaning asl ismi?",a:["Sidxartxa Gautama", "Sulaymon", "Muso", "Iso"],c:0},
+  {q:"Budda qayerda tavallud topgan?",a:["Nepalda", "Xitoy", "Eron", "Arabiston"],c:0},
+  {q:"Buddizmning muqaddas matnlarini aniqlang",a:["Tripitaka", "Qur'oni karim", "Tavrot", "Zabur"],c:0},
+  {q:"Er. avv. 345-yilda Hindistonda tashkil topgan davlatni ko'rsating?",a:["Nand", "Kushon", "Panjob", "Por"],c:0},
+  {q:"Hindiuylik diniga ko'ra, Osmon va momaqaldiroq ma'budi qaysi?",a:["Indra", "Ravan", "Ram", "Shiva"],c:0},
+  {q:"Hindistonning qadimiy shahri Pataliputraga qachon asos solingan?",a:["Eramizdan avvalgi 490 yil", "Eramizdan avvalgi 10 yil", "Eramizdan avvalgi 40 yil", "Eramizdan avvalgi 90 yil"],c:0},
+  {q:"Qadimgi Xitoy tarixidagi ilk davlat?",a:["Shan - In", "Xan", "Sin", "Tan"],c:0},
+  {q:"Eramizdan avvalgi IX - VIII asrga oid \"Bambuk yilnomalari\" qaysi davlatning qadimgi tarixi xaqida qimmatli ma'lumotlar beradi?",a:["Xitoy", "Harappa", "Italiya", "Makedoniya"],c:0},
+  {q:"Eramizdan avvalgi V-III asrlar Xitoy tarixida...?",a:["Kurashuvchi podsholiklar davri deb ataladi", "Besh hokim davri deb ataladi", "Xunlar davri deb ataladi.", "\"Oltin davr\" deb ataladi"],c:0},
+  {q:"Xitoy tarixchisi Sima Szyanning asarini ko'rsating?",a:["Tarixiy yinomalar", "Tarix", "Tarixiy kutubxona", "Kabutarxona"],c:0},
+  {q:"\"Xan podsholigi tarixi\" ya'ni \"Xan-shu\" asarining muallifi kim?",a:["Ban-Gu", "Ferariya", "Diodor", "Geradot"],c:0},
+  {q:"Xan sulolasiga kim asos solgan?",a:["Lyu Ban", "U-Di", "Chjan Szyan", "Sima Szyan"],c:0},
+  {q:"Xan sulolasi mavjud bo'lgan yillarni ko'rsating?",a:["Eramizdan avvalgi 206 - eramizning 220 yillari", "Eramizdan avvalgi 356 - 206 yillari", "Eramizdan avvalgi 366 - 323 yillari", "Eramizdan avvalgi 556 - 466 yillari"],c:0},
+  {q:"Fan Chun Xitoydagi qaysi qo'zg'olonning rahbari hisoblanadi?",a:["\"Qizil qoshlilar\" qo'zg'oloni", "\"Qizil kiyimlilar\" qo'zg'oloni", "\"Oq kiyimlilar\" qo'zg'oloni", "\"Qora kiyimlilar\" qo'zg'oloni"],c:0},
+  {q:"Tarixchi va sayyoh Chjan Syanni O'rta Osiyoga jo'natgan Xan hukmdorini ko'rsating?",a:["U-Di", "Lyu Ban", "Sin-Shixuandi", "Li Li Lya"],c:0},
+  {q:"Seysmografni vatanini ko'rsating?",a:["Xitoy", "Hindiston", "Misr", "Ossuriya"],c:0},
+  {q:"Qog'ozni vatanini ko'rsating",a:["Xitoy", "Hindiston", "Misr", "Ossuriya"],c:0},
+  {q:"Chinini vatanini ko'rsating",a:["Xitoy", "Hindiston", "Misr", "Ossuriya"],c:0},
+  {q:"Qadimgi Xitoy piktografi (suratli yozuv) qaysi podsholik davrida paydo bo'lgan?",a:["Shan - In", "Xan", "Sin", "Tan"],c:0},
+  {q:"Buyuk Xitoy devorini qaysi podsholik davrida qurish boshlangan?",a:["Sin", "Xan", "Shan - In", "Tan"],c:0},
+  {q:"Bizgacha saqlanib qolgan Xitoydagi 1-budda ibodatxonasi - \"Oq ot ibodatxonasi\" (I asr) qaysi shaharda barpo etilgan?",a:["Loyan", "Guanchjou", "Xannan", "Xarappa"],c:0},
+  {q:"Salavkiylar davlatining elchisi yunon Megasfen Mauriya davlati davrida Pataliputra shahri devorlarini  uzunligi necha km deb hisoblaydi?",a:["30 km", "5 km", "10 km", "20 km"],c:0},
+  {q:"Ma'lumki, Midiyalik kohin Gaumata o'zini Bardiya deb e'lon qiladi va u 522-yil 2-martda Eron taxtiga o`tiradi. U qancha vaqt hukmronlik qilgan?",a:["7 oy", "1 oy", "2 oy", "3 oy"],c:0},
+  {q:"Ossuriya poytaxtlaridan biri bo'lgan Kalax shahriga kim asos slogan?",a:["Salmanasar I", "Tiglatpalasar I", "Sargon II", "Sargon III"],c:0},
+  {q:"Qadimgi Sharq tarixi manbashunosligi va tarixshunosligi tushunchasi qayerda va nechinchi asrda fanga kiritilgan?",a:["XIX asrda Yevropada", "XX asrda Markaziy Osiyoda", "XVIII asr II yarmidan Bengaliya", "XV asrda Meksikada"],c:0},
+  {q:"Tadqiqotchi olim  A.Getse 1933-yilga kelib qadimgi qaysi davlatni umumiy o'rganishga kirishadi?",a:["Xett", "Mesopotomiya", "Ossuruya", "Mitanni"],c:0},
+  {q:"Muqaddas Bibliya kitobida qaysi xalq tarixi bor?",a:["yahudiylar", "nemislar", "fransuzlar", "yaponlar"],c:0},
+  {q:"Ipuser yozma bitiklari qayerdagi qo'zg'olon haqida habar beradi?",a:["Misrdagi", "Xitoydagi", "Marg'iyonadagi", "Mesopotomiyadigi"],c:0},
+  {q:"Qadimgi Eron manbashunosligiga oid qoyatosh bitiklari berilgan qatorni toping?",a:["Behistun", "Shilla", "Taksilla", "Kanauja"],c:0},
+  {q:"Fransiyalik arxeolog Anri de Jenuyak 1912-1914 yillarda qayerda qazishma ishlarini olib borgan?",a:["Kish shahar-davlat qoldiqlarida", "Xanshu xarobalarida", "Ur shahar-davlatida", "Ensi shahar davlati"],c:0},
+  {q:"Xammurapi tuzgan qonunlardan bizgacha nechtasi yetib kelgan?",a:["247 ta", "254 ta", "202 ta", "296 ta"],c:0},
+  {q:"Bobil hukmdori Xammurapi hukmronlik qilgan yillarni toping?",a:["m.av 1792-1750", "m.av 1789-1756", "m.av 1775-1745", "m. av 1777-1755"],c:0},
+  {q:"Gerodotning \"Tarix\" kitobi necha muzdan iborat?",a:["5", "9", "11", "14"],c:0},
+  {q:"Paleografiya nimani o'rganadi?",a:["Qadimgi yozuvlarni", "Tangalarni", "Bitiklarni", "Suyaklarni"],c:0},
+  {q:"Qaysi fan tosh bitiklarni o'rganadi?",a:["Litografiya", "Numizmatika", "Manbashunoslik", "Sfragistika"],c:0},
+  {q:"Qadimgi Misr hududi qayerda joylashgan?",a:["Afrikaning shimoli-sharqida", "O'rtayer dengizining g'arbida", "Osiyoning sharqida", "Yevropada"],c:0},
+  {q:"Nil daryosining uzunligi qancha?",a:["6671km", "2585km", "4587km", "5517km"],c:0},
+  {q:"Misr g'arbda qayer bilan chegaradosh bo'lgan?",a:["Liviya cho'llari", "Yaqin sharq", "Janubiy Nubiya", "Ossuriya cho'llari"],c:0},
+  {q:"Qadimgi Misr tarixidagi Ilk podsholik davri yillari berilgan qatorni belgilang",a:["m.av 3100-2800", "m.av 2800-2250", "m.av 2050-1750", "m.av 1584-1085"],c:0},
+  {q:"Qadimgi Misr tarixidagi Qadimgi podsholik davri yillari berilgan qatorni belgilang",a:["m.av 2800-2250", "m.av 3100-2800", "m.av 2050-1750", "m.av 1584-1085"],c:0},
+  {q:"Qadimgi Misr tarixidagi O'rta podsholik davri yillari berilgan qatorni belgilang",a:["m.av 2050-1750", "m.av 3100-2800", "m.av 2800-2250", "m.av 1584-1085"],c:0},
+  {q:"Qadimgi Misr tarixidagi Yangi podsholik davri yillari berilgan qatorni belgilang",a:["m.av 1584-1085", "m.av 3100-2800", "m.av 2800-2250", "m.av 2050-1750"],c:0},
+  {q:"Misrda ilk bor sinfiy tabaqalanish qachon yuzaga keladi?",a:["m.av V ming yillikda", "m.av III ming yillikda", "I asr oxiri II asr boshlarida", "III asrda"],c:0},
+  {q:"Qadimgi ierogliflarda misrliklar o'z mamlakatini nima deb atashgan ?",a:["Ta-kemet", "Uadj-ur", "She-laru", "Xekayu ptax"],c:0},
+  {q:"Qadimgi Misr davlatida ilk podsholikka kim tomonidan asos solinadi?",a:["Menes", "Xotepsexemui", "Kaa", "Krtisot"],c:0},
+  {q:"Qadimgi Misr podsholigida qaysi firavn o'z ismini \"ikki hokimyatni birlashtiruvchu\" dep o'zgartiradi?",a:["Xasexemui", "Jar", "Nikos", "Menes"],c:0},
+  {q:"Qadimgi Misr podsholigida qaysi fir'avn o'z maqbarasini 1-marotaba zinapoyali ehrom shaklida toshdan qurdiradi?",a:["Joser", "Adjib", "Ramzes II", "Tutanxamon"],c:0},
+  {q:"Qadimgi Misr podsholigida fir'avn Xuni davrida boshlangan sakkiz zinapoyali qilib qurilishi kerak bo'lgan Meydum ehromini kim oxiriga yetkazadi?",a:["Snofru", "Joser", "Tutanxamon II", "Ittaui"],c:0},
+  {q:"Qadimgi Misrda qaysi podsholik davrida Misr qo'shinida liviyalik va nubiyaliklar harbiy hizmatga yollanma askar sifatida olina boshlandi?",a:["Qadimgi podsholik", "Ilk podsholik", "So'ngi podsholik", "O'rta podsholik"],c:0},
+  {q:"Qadimgi Misr podsholigida kimning fra'vinlik davrida Misr ibodatxonalari yopilib quyosh hudosi Raga sig'inish joriy qilinadiz?",a:["Xafra", "Tutmos II", "Menkauera", "Xufu"],c:0},
+  {q:"Qadimgi Misr podsholigi oltinchi sulolaning birinchi fir'avni kim bo'lgan?",a:["Teti", "Joser", "Snofru", "Xafra"],c:0},
+  {q:"Hukmronligining 39-yilida Mentuxotep II qaysi hududlarni birlashtiradi?",a:["Yuqori va Quyi Misr", "Geraklepol va Fiva", "Nubiya va Liviya", "Sinay va Falastin"],c:0},
+  {q:"Misrdagi qaysi fir'avn harbiy unvonlari  orasida \"Iuntiuni mahv etuvchi\" =\"Nubiyaliklar chegarasiga chiquvchi\" unvonlari bo'lgan?",a:["Senesurt I", "Amenemxet IV", "Tutmis I", "Tutmos III"],c:0},
+  {q:"Memfisdagi Ptax ibodatxonasi qaysi fir'avn davrida kengaytirilib, Biaxmuda ibodatxona quriladi?",a:["Amenemxet III", "Tutmos II", "Yaxmos I", "Ramxet III"],c:0},
+  {q:"Qadimgi Misr davlatida yangi podsholik fir'avni Kamos halok bo'lgandan so'ng davlatni kim boshqaradi?",a:["Yaxxotep", "Taa II Sekunra", "Kamos", "Takapuka"],c:0},
+  {q:"Misr fir'avni Tutmos I ning onasini ismi berilgan qatorni toping?",a:["Reniseneb", "Yaxmes", "Xatshepsut", "Adriana"],c:0},
+  {q:"Qaysi Misr malikasi davrida Karnakda Xed-Sed bayrami sharafiga katta ibodatxona barpo qiladi?",a:["Xatshepsut", "Yaxxotep", "Tutanxamon", "Adriana"],c:0},
+  {q:"Misr nechinchi asrda Old Osiyodagi eng qudratli davlatga aylanadi?",a:["m.av XV asrda", "m.av XXII asrda", "m.av XX asrda", "m.av XIX asr II yarmining boshlarida"],c:0},
+  {q:"Misr firavni Psammetix I efioplar sulolasiga qarshi kurashda kimlardan foydalanadi?",a:["Ossurlardan", "Xettlarda", "Yunonlardan", "Eskimoslardan"],c:0},
+  {q:"Misrda 27-sulolaga asos solgan ahmoniylar podshosining otasi kim bo'lgan?",a:["Kambiz II", "Kir II", "Bess", "Artakserks"],c:0},
+  {q:"Qadimgi Misrda haykallar asosan nimadan yasalgan?",a:["Ohaktosh va Granitdan", "Sof temir va qisman Bronzadan", "Qumtosh va Butalar tanasidan", "Betondan"],c:0},
+  {q:"Misrda \"daryo va ko'llar\" hudosi kim bo'lgan?",a:["Sebek", "Bastet", "Xor", "Xatxor"],c:0},
+  {q:"Misr fir'avnlari ko'ka bo'y cho'zgan baland monolit (yaxlit tosh) obelisklarni nimadan yasattirganlar?",a:["Tosh", "Albaster", "Granit", "Beton"],c:0},
+  {q:"Qaysi xalqlar  mil.avv. 1710-yilda Quyi Misrni zabt etadilar?",a:["Giksoslar", "Dengiz halqlari", "Amoriylar", "Amazonkalar"],c:0},
+  {q:"Qadimgi Kadesh hozirgi qaysi hududga to'g'ri keladi?",a:["Suriya", "Turkiya", "Arabiston", "Italiya"],c:0},
+  {q:"Misrdagi qaysi shaharlarda tabiblarni tayyorlaydigan ta'lim dargohlari mavjud bo'lgan?",a:["Geliopolis va Sais", "Tir va Fiva", "Kadesh va Geliopolis", "Iyerusalim va Makka"],c:0},
+  {q:"Qadimgi misrliklar quyosh kalendariga ko'ra 1 yil necha kunga teng bo'lgan?",a:["352", "365", "354", "300"],c:0},
+  {q:"Qadimgi Shumerliklarda oy kalendariga ko'ra 1 yil necha kunga teng bo'lgan?",a:["354", "352", "365", "300"],c:0},
+  {q:"Misrda astronomiya bilan kimlar shug'ullangan?",a:["Kohinlar", "Maktab muallimlari", "Fir'avn qarindoshlari", "Shifokorlar"],c:0},
+  {q:"Jexutimassu qaysi Misr fir'avinining misrcha nomi?",a:["Tutmos I", "Amenxotep IV", "Karkarama", "Ramzes I"],c:0},
+  {q:"Nil qaysi dengizga quyiladi?",a:["O'rtayer dengiziga", "Qizil dengizga", "Fors dengiziga", "Egey dengiziga"],c:0},
+  {q:"Nil daryosi quyilish joyini???. .  delta deb atashgan?",a:["yunonlar.", "mesopotaliklar.", "rimliklar.", "misrliklar."],c:0},
+  {q:"Misrliklarning yozuvlari avvaliga har bir so'z qanday ko'rinishda bo'lgan?",a:["rasm", "belgi", "geometrik chiziqlar", "mixxat"],c:0},
+  {q:"Misrliklar dastlab yozuvdan nimalarni yozib borishda foydalanganlar?",a:["duolar va marosimlarni", "muqaddas bitiklarni", "kalendar va afsonalarni", "tabiat hodisalari va diniy duolarni"],c:0},
+  {q:"Qadimgi??misr yozuvlarini \" iyerogliflar \" deyishgan?",a:["yunonlar", "lotinlar", "o'zlari", "mesopotamiyaliklar"],c:0},
+  {q:"Nil vodiysi har ikkala qirg'i bo'ylab necha kilometr sug'oriladigan yerlardir?",a:["3 kilometrdan 22 kilometrgachga", "2 kilometrdan to 20 kilometrgacha", "2 kilometrdan to 12 kilometrgacha", "1 kilometrdan to 30 kilometrgacha"],c:0},
+  {q:"Nil daryosining dengizga quyiluvchi shahobchalarining to'la-to'kis manzarasi qanday shaklda bo'lgan?",a:["uchburchaksimon", "aylana", "to'rturchak", "doira"],c:0},
+  {q:"\" Iyeroglif\" - so'zining ma'nosi nima?",a:["toshga chekilgan muqaddas bitiklar", "muqaddas bitklar", "xudolar kalomi", "belgi va rasmli yozuv"],c:0},
+  {q:"Misrliklar alifbosi nechta alifbodan iborat?",a:["750 ta", "700 ga yaqin", "700 ta", "750 dan ortiq"],c:0},
+  {q:"Misrliklar iyerogliflarni nima yordamida yozishgan?",a:["qil qalam", "bambuk poyasida", "tayoq", "qush patida"],c:0},
+  {q:"Misrda qog'oz nimadan tayyorlangan?",a:["papirusdan", "tut daraxtidan", "bambukdan", "yozish uchun qog'ozdan foydalanilmagan"],c:0},
+  {q:"Qadimgi Misrliklar qaysi faslda dalalarga urug' sochishar edi?",a:["kuz", "bahor", "qish", "yoz"],c:0},
+  {q:"Boshoqlarni ???. .  o'roqlar bilan o'rib olishgan.",a:["mis", "suyak", "tosh", "bronza"],c:0},
+  {q:"Delta-Nil daryosi ? dengiziga quyilyotganda uchburchaksimon yalpi manzarani yuzaga keltiruvchi makon?",a:["O`rtayer", "Qizil", "Qora", "Kaspiy"],c:0},
+  {q:"Misrliklar donni nimada saqlaganlar?",a:["sopol xumlarda", "mahsus omborhonalarda", "mahsus yer to'lalarda", "xirmonda yoki mahsus uylarda"],c:0},
+  {q:"Quyidagilardan Misr malikasini aniqlang?",a:["Nefertiti", "Latiniya", "Serfilin", "Mihirkula"],c:0},
+  {q:"Jak Fransua Shampolyon qachon yozuvlarining kalitlarini topdi?",a:["1822-yil", "1812-yil", "1832 -yil", "1870-yil"],c:0},
+  {q:"Jak Fransua Shampolyon tadqiq qilgan Rozett bitigidagi qadimiy yozuv misr tilidan boshqa qaysi tilda ham yozilgan edi?",a:["Yunon", "Misr", "Lotin", "Ivrit"],c:0},
+  {q:"Rozett yodgorligi nimaga chekilgan?",a:["toshga", "sopolga", "papirusga", "mahsus qotishmaga"],c:0},
+  {q:"Bugungi kunda Rozett bitiktoshi qayerda saqlanmoqda?",a:["Londondagi Britaniya muzeyida", "Rossiyadagi Ermitaj muzeyida", "Fransiyadagi Luvr muzeyida", "Fransiyaning Britan muzeyida"],c:0},
+  {q:"Misrda kimlarning uylari oftobda quritilgan xom g'ishtdan qurilgan?",a:["zodagonlarning", "hunarmandlarning", "firavnlarning", "savdogarlarning"],c:0},
+  {q:"Misrda ibodatxonalar nimadan qurilgan?",a:["toshdan", "xom g'ishtdan", "tosh va xom g'ishtdannn", "yog'och va toshdan"],c:0},
+  {q:"Misrda tarqoq manzilgohlar nom - kichik davlatlarga birlashdi. Har bir davlatni kimlar boshqargan?",a:["nomarx", "oqsoqol", "harbiy sarkarda", "kohin"],c:0},
+  {q:"\" Nom\" nima?",a:["Misrdagi kichik davlatlar", "Misrdagi viloyatlar nomi", "Misrdagi hukmdor saroyi", "Misrdagi ilk davlatlarning hokimlari"],c:0},
+  {q:"Misrda qaysi podsholik davrida piramidalar qurilmay qo`yilgan va firavnlar vafotidan keyin tog`larda o`yilgan tosh dahmalarga dafn etilgan?",a:["Yangi podsholik davrida", "O`rta podsholik davrida", "So`nggi podsholik davrida", "Qadimgi podsholik davrida"],c:0},
+  {q:"Misrda diniy marosimlarni kimlar bajarishgan?",a:["kohinlar", "firavn'lar", "amaldorlar", "diniy marosimalarni firav'n tomonidan vakolat"],c:0}
+];
+
+      console.log(questions.length)
+      function shuffleOptions(q) {
+        const idx = [0, 1, 2, 3];
+        for (let i = 3; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [idx[i], idx[j]] = [idx[j], idx[i]];
+        }
+        return { ...q, a: idx.map((i) => q.a[i]), c: idx.indexOf(q.c) };
+      }
+
+      let shuffled, current, score;
+      const LABELS = ["A", "B", "C", "D"];
+
+      function init() {
+        shuffled = questions.map(shuffleOptions);
+        current = 0;
+        score = 0;
+        document.getElementById("quizArea").style.display = "block";
+        document.getElementById("scoreScreen").className = "score-screen";
+        render();
+      }
+
+      function render() {
+        const q = shuffled[current],
+          total = shuffled.length;
+        document.getElementById("curNum").textContent = current + 1;
+        document.getElementById("totalNum").textContent = total;
+        document.getElementById("scoreCount").textContent = score;
+        document.getElementById("progressFill").style.width =
+          `${(current / total) * 100}%`;
+        document.getElementById("qNum").textContent =
+          `Savol ${String(current + 1).padStart(2, "0")}`;
+        document.getElementById("qText").textContent = q.q;
+        const fb = document.getElementById("feedback");
+        fb.className = "feedback";
+        fb.innerHTML = "";
+        const btn = document.getElementById("btnNext");
+        btn.className = "btn-next";
+        document.getElementById("btnNextText").textContent =
+          current < total - 1 ? "Keyingi savol" : "Natijani ko'rish";
+        const opts = document.getElementById("options");
+        opts.innerHTML = "";
+        q.a.forEach((ans, i) => {
+          const b = document.createElement("button");
+          b.className = "option";
+          b.innerHTML = `<span class="option-circle">${LABELS[i]}</span><span>${ans}</span>`;
+          b.addEventListener("click", () => pick(i));
+          opts.appendChild(b);
+        });
+        const card = document.getElementById("questionCard");
+        card.style.animation = "none";
+        card.offsetHeight;
+        card.style.animation = "popIn 0.3s cubic-bezier(.34,1.4,.64,1)";
+      }
+
+      function pick(chosen) {
+        const q = shuffled[current];
+        const btns = document.querySelectorAll(".option");
+        btns.forEach((b) => (b.disabled = true));
+        const fb = document.getElementById("feedback");
+        if (chosen === q.c) {
+          score++;
+          btns[chosen].classList.add("correct");
+          fb.className = "feedback correct-fb show";
+          fb.innerHTML = `<svg class="feedback-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg><span>To'g'ri javob!</span>`;
+          document.getElementById("scoreCount").textContent = score;
+        } else {
+          btns[chosen].classList.add("wrong");
+          btns[q.c].classList.add("reveal-correct");
+          fb.className = "feedback wrong-fb show";
+          fb.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><svg class="feedback-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg><span>Noto'g'ri</span></div><span class="feedback-answer">To'g'ri javob: ${LABELS[q.c]}) ${q.a[q.c]}</span>`;
+        }
+        document.getElementById("btnNext").className = "btn-next show";
+      }
+
+      function nextQuestion() {
+        current++;
+        if (current < shuffled.length) render();
+        else showScore();
+      }
+
+      function showScore() {
+        document.getElementById("quizArea").style.display = "none";
+        document.getElementById("progressFill").style.width = "100%";
+        const total = shuffled.length,
+          pct = Math.round((score / total) * 100);
+        document.getElementById("statCorrect").textContent = score;
+        document.getElementById("statWrong").textContent = total - score;
+        document.getElementById("statTotal").textContent = total;
+        document.getElementById("scorePct").textContent = pct + "%";
+        const ring = document.getElementById("ringFill");
+        const color =
+          pct >= 90
+            ? "var(--green)"
+            : pct >= 75
+              ? "var(--accent2)"
+              : pct >= 55
+                ? "#3b82f6"
+                : "var(--red)";
+        ring.style.stroke = color;
+        setTimeout(() => {
+          ring.style.strokeDashoffset = 251.2 - (pct / 100) * 251.2;
+        }, 100);
+        let emoji, headline, grade, gc;
+        if (pct >= 90) {
+          emoji = "🏆";
+          headline = "Ajoyib natija!";
+          grade = "A'LO";
+          gc = "var(--green)";
+        } else if (pct >= 75) {
+          emoji = "🎉";
+          headline = "Yaxshi bajardingiz!";
+          grade = "YAXSHI";
+          gc = "var(--accent2)";
+        } else if (pct >= 55) {
+          emoji = "👍";
+          headline = "Qoniqarli natija";
+          grade = "QONIQARLI";
+          gc = "#3b82f6";
+        } else {
+          emoji = "📚";
+          headline = "Ko'proq o'qish kerak";
+          grade = "QAYTA ISHLANG";
+          gc = "var(--red)";
+        }
+        document.getElementById("scoreEmoji").textContent = emoji;
+        document.getElementById("scoreHeadline").textContent = headline;
+        document.getElementById("scoreSub").textContent =
+          `${score} ta to'g'ri, ${total - score} ta noto'g'ri javob`;
+        const gp = document.getElementById("gradePill");
+        gp.textContent = grade;
+        gp.style.background = gc + "22";
+        gp.style.color = gc;
+        gp.style.border = `2px solid ${gc}`;
+        document.getElementById("scoreScreen").className = "score-screen show";
+      }
+
+      function restart() {
+        init();
+      }
+      init();
+    </script>
+  </body>
+</html>
